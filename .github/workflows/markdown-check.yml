@@ -1,0 +1,26 @@
+name: Workflow demo check
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  markdown-check:
+    name: Check workflow demo document
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify demo document
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s GITHUB_WORKFLOW_DEMO.md
+          grep -q '^# GitHub 工作流演示$' GITHUB_WORKFLOW_DEMO.md
+          echo "Document exists, is non-empty, and has the expected heading."
